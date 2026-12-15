@@ -1,0 +1,6 @@
+streamlit==1.68.0
+groq==1.7.0
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+huggingface-hub==2.7.0
+numpy==2.5.5

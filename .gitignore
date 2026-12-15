@@ -1,0 +1,17 @@
+# Python 環境
+.venv/
+__pycache__/
+*.py[cod]
+
+# API 金鑰與機密設定
+.streamlit/secrets.toml
+
+# 本機大型模型
+models/
+
+# 本機資料庫
+pawsense.db
+
+# 作業系統暫存檔
+.DS_Store
+Thumbs.db
