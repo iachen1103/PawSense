@@ -1,4 +1,3 @@
-
 import streamlit as st
 from datetime import date
 
@@ -34,6 +33,18 @@ def show_record_message():
 
     if message:
         st.success(message)
+
+
+# ---------- 首頁跳轉至 AI 諮詢 ----------
+def go_to_consultation():
+    question = st.session_state.get("home_question", "").strip()
+
+    if question:
+        st.session_state["initial_question"] = question
+        st.session_state["page_selection"] = "AI 貓咪諮詢"
+        st.session_state["home_question_error"] = False
+    else:
+        st.session_state["home_question_error"] = True
 
 
 # ---------- AI 問題處理 ----------
@@ -231,13 +242,14 @@ if page == "首頁":
             key="home_question"
         )
 
-        if st.button("前往 AI 貓咪諮詢", use_container_width=True):
-            if question.strip():
-                st.session_state["initial_question"] = question
-                st.session_state["page_selection"] = "AI 貓咪諮詢"
-                st.rerun()
-            else:
-                st.warning("請先描述貓咪的情況。")
+        st.button(
+            "前往 AI 貓咪諮詢",
+            use_container_width=True,
+            on_click=go_to_consultation
+        )
+
+        if st.session_state.pop("home_question_error", False):
+            st.warning("請先描述貓咪的情況。")
 
     st.markdown("""
     <div class="notice">
